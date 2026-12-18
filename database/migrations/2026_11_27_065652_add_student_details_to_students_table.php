@@ -9,10 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('students', function (Blueprint $table) {
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->string('student_id')->unique();
-            $table->string('course');
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            $table->date('date_of_birth')->nullable();
         });
     }
 
@@ -20,10 +19,9 @@ return new class extends Migration
     {
         Schema::table('students', function (Blueprint $table) {
             $table->dropColumn([
-                'name',
-                'email',
-                'student_id',
-                'course',
+                'phone',
+                'address',
+                'date_of_birth'
             ]);
         });
     }
